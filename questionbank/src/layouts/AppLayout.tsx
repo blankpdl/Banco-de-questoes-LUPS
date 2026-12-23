@@ -109,7 +109,7 @@ export function AppLayout() {
           <button onClick={() => setOpen(true)} aria-label="Abrir menu" className="text-mute hover:text-ink">
             <Menu className="h-5 w-5" />
           </button>
-          <span className="font-semibold">QuestionBank</span>
+          <span className="font-semibold">Banco de Questões</span>
         </header>
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
