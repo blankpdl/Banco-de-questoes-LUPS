@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 13 14 18;
+  --surface: 21 23 29;
+  --elevated: 30 33 41;
+  --line: 44 48 58;
+  --ink: 232 235 241;
+  --mute: 139 146 161;
+  --accent: 129 140 248;
+  --easy: 52 211 153;
+  --medium: 251 191 36;
+  --hard: 248 113 113;
+  --danger: 248 113 113;
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: 246 247 250;
+  --surface: 255 255 255;
+  --elevated: 240 242 246;
+  --line: 222 226 233;
+  --ink: 20 23 31;
+  --mute: 99 107 122;
+  --accent: 79 70 229;
+  --easy: 5 150 105;
+  --medium: 180 110 4;
+  --hard: 220 38 38;
+  --danger: 220 38 38;
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  * {
+    @apply border-line;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply border-line bg-elevated text-ink hover:border-mute/50;
+  }
+  .btn-ghost {
+    @apply text-mute hover:bg-elevated hover:text-ink;
+  }
+  .btn-danger {
+    @apply border-danger/40 bg-danger/10 text-danger hover:bg-danger/20;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-mute/70 transition-colors focus:border-accent/70 focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-mute;
+  }
+}
+
+/* Conteúdo rico (enunciado / resolução) */
+.rich-content,
+.ProseMirror {
+  @apply text-[15px] leading-relaxed text-ink;
+}
+.rich-content > * + *,
+.ProseMirror > * + * {
+  @apply mt-3;
+}
+.rich-content h1,
+.rich-content h2,
+.rich-content h3,
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  @apply font-semibold leading-snug;
+}
+.rich-content h1,
+.ProseMirror h1 {
+  @apply text-xl;
+}
+.rich-content h2,
+.ProseMirror h2 {
+  @apply text-lg;
+}
+.rich-content h3,
+.ProseMirror h3 {
+  @apply text-base;
+}
+.rich-content ul,
+.ProseMirror ul {
+  @apply list-disc pl-6;
+}
+.rich-content ol,
+.ProseMirror ol {
+  @apply list-decimal pl-6;
+}
+.rich-content li > p,
+.ProseMirror li > p {
+  @apply my-0.5;
+}
+.rich-content blockquote,
+.ProseMirror blockquote {
+  @apply border-l-2 border-accent/60 pl-4 text-mute;
+}
+.rich-content code,
+.ProseMirror code {
+  @apply rounded bg-elevated px-1.5 py-0.5 font-mono text-[13px];
+}
+.rich-content pre,
+.ProseMirror pre {
+  @apply overflow-x-auto rounded-lg bg-elevated p-3 font-mono text-[13px];
+}
+.rich-content pre code,
+.ProseMirror pre code {
+  @apply bg-transparent p-0;
+}
+.rich-content img,
+.ProseMirror img {
+  @apply my-2 max-h-[28rem] max-w-full rounded-lg border border-line bg-white;
+}
+.rich-content a,
+.ProseMirror a {
+  @apply text-accent underline underline-offset-2;
+}
+.rich-content table,
+.ProseMirror table {
+  @apply w-full border-collapse text-sm;
+}
+.rich-content th,
+.rich-content td {
+  @apply border border-line px-2 py-1;
+}
+.rich-content .katex-display {
+  @apply overflow-x-auto overflow-y-hidden py-1;
+}
+.ProseMirror {
+  @apply min-h-[10rem] px-3.5 py-3 outline-none;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply pointer-events-none float-left h-0 text-mute/60;
+}
